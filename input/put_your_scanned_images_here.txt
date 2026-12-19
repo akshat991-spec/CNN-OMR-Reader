@@ -1,0 +1,4 @@
+Drop all of your scanned student sheet images (Part-I and Part-III) in this folder.
+Supported formats: .png, .jpg, .jpeg, .tiff, .bmp
+
+When you run `python main.py`, the pipeline will automatically detect and process all images in this folder, merge them by Barcode, and save the result to `output/results.csv`.

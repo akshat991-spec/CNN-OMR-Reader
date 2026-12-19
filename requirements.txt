@@ -1,0 +1,19 @@
+# Core Image Processing & Data
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+pymupdf>=1.22.0
+
+# Barcode Reader (Primary Key)
+pyzbar>=0.1.9
+
+# Handwritten OCR (Tesseract Python wrapper — primary engine)
+# Also requires Tesseract binary: https://github.com/UB-Mannheim/tesseract/wiki
+pytesseract>=0.3.10
+
+# Optional fallback OCR engines (dynamically imported if Tesseract is unavailable)
+# easyocr>=1.7.1
+# paddleocr>=2.7.0
+
+# Web Interface
+flask>=3.0.0

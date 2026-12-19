@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMR-CNN Reader — OMR &amp; HTR Extraction System</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <meta name="description"
+    content="Automated OMR bubble detection and handwritten character recognition pipeline for educational assessment sheets. Upload your scanned sheets for instant digitisation." />
+
+  <!-- Google Fonts — matches OMR-CNN Reader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <!-- ════════════════════════════════════════════════════════════════════
+       HEADER / NAVBAR
+       ════════════════════════════════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <span class="header__logo-icon">◆</span>
+        <span class="header__logo-text">OMR-<span class="accent">CNN Reader</span></span>
+      </a>
+
+      <nav class="header__nav" id="main-nav">
+        <a href="#hero" class="header__link active">Home</a>
+        <a href="#pipeline" class="header__link">Pipeline</a>
+        <a href="#upload" class="header__link">Upload</a>
+        <a href="#results" class="header__link">Results</a>
+      </nav>
+
+      <a href="#upload" class="btn btn--accent header__cta">Get Started</a>
+
+      <button class="header__hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       HERO SECTION
+       ════════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Floating decorative shapes -->
+    <div class="hero__shape hero__shape--1"></div>
+    <div class="hero__shape hero__shape--2"></div>
+    <div class="hero__shape hero__shape--3"></div>
+    <div class="hero__shape hero__shape--4"></div>
+
+    <div class="container hero__inner">
+      <p class="hero__badge">Automated Sheet Processing</p>
+      <h1 class="hero__title">
+        OMR &amp; Handwriting<br />
+        <span class="accent">Extraction System</span>
+      </h1>
+      <p class="hero__subtitle">
+        A production-grade, anchor-aligned processing pipeline for scanning and
+        validating educational assessment sheets. Combines optical mark recognition
+        with deep-learning handwritten character recognition for high-accuracy digitisation.
+      </p>
+      <div class="hero__actions">
+        <a href="#upload" class="btn btn--accent btn--lg">Upload Sheets</a>
+        <a href="#pipeline" class="btn btn--outline btn--lg">How It Works</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="5">5</span>
+          <span class="hero__stat-label">Stage Pipeline</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">OMR + HTR</span>
+          <span class="hero__stat-label">Dual Extraction</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">CSV</span>
+          <span class="hero__stat-label">Auditable Output</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       PIPELINE SECTION
+       ════════════════════════════════════════════════════════════════════ -->
+  <section class="pipeline" id="pipeline">
+    <div class="container">
+      <p class="section-badge">System Architecture</p>
+      <h2 class="section-title">How the Pipeline Works</h2>
+      <p class="section-subtitle">Five integrated stages ensure maximum accuracy and full auditability</p>
+
+      <div class="pipeline__grid">
+        <div class="pipeline__card" data-step="1">
+          <div class="pipeline__card-icon">
+            <i data-lucide="scan-barcode"></i>
+          </div>
+          <div class="pipeline__card-step">Stage 1</div>
+          <h3 class="pipeline__card-title">Barcode Decoding</h3>
+          <p class="pipeline__card-desc">Decodes unique Code-128 / PDF-417 barcodes to index and match records across sheets.</p>
+        </div>
+
+        <div class="pipeline__connector"><i data-lucide="chevron-right"></i></div>
+
+        <div class="pipeline__card" data-step="2">
+          <div class="pipeline__card-icon">
+            <i data-lucide="scan"></i>
+          </div>
+          <div class="pipeline__card-step">Stage 2</div>
+          <h3 class="pipeline__card-title">Perspective Alignment</h3>
+          <p class="pipeline__card-desc">Locates visual anchors and applies homography transforms to correct scan distortions and skew.</p>
+        </div>
+
+        <div class="pipeline__connector"><i data-lucide="chevron-right"></i></div>
+
+        <div class="pipeline__card" data-step="3">
+          <div class="pipeline__card-icon">
+            <i data-lucide="circle-dot"></i>
+          </div>
+          <div class="pipeline__card-step">Stage 3</div>
+          <h3 class="pipeline__card-title">OMR Bubble Reading</h3>
+          <p class="pipeline__card-desc">Evaluates grid bubbles column-by-column using intensity thresholding. Resolves double-shading conflicts.</p>
+        </div>
+
+        <div class="pipeline__connector"><i data-lucide="chevron-right"></i></div>
+
+        <div class="pipeline__card" data-step="4">
+          <div class="pipeline__card-icon">
+            <i data-lucide="pencil-line"></i>
+          </div>
+          <div class="pipeline__card-step">Stage 4</div>
+          <h3 class="pipeline__card-title">HTR Character Extraction</h3>
+          <p class="pipeline__card-desc">Segments handwritten text into characters and classifies them via a trained Keras CNN or Tesseract OCR.</p>
+        </div>
+
+        <div class="pipeline__connector"><i data-lucide="chevron-right"></i></div>
+
+        <div class="pipeline__card" data-step="5">
+          <div class="pipeline__card-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div class="pipeline__card-step">Stage 5</div>
+          <h3 class="pipeline__card-title">Cross-Validation &amp; Audit</h3>
+          <p class="pipeline__card-desc">Cross-checks OMR vs HTR readings, applies systematic corrections, flags mismatches, and outputs audit logs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       UPLOAD SECTION
+       ════════════════════════════════════════════════════════════════════ -->
+  <section class="upload" id="upload">
+    <div class="container">
+      <p class="section-badge">Upload Sheets</p>
+      <h2 class="section-title">Upload Your Scanned Sheets</h2>
+      <p class="section-subtitle">Select or drag-and-drop your scanned sheets below</p>
+
+      <div class="upload__grid">
+        <!-- ── Sheet Set 1 Upload Card ── -->
+        <div class="upload__card" id="upload-card-candidates">
+          <div class="upload__card-header">
+            <div class="upload__card-icon upload__card-icon--candidate">
+              <i data-lucide="user-round-check"></i>
+            </div>
+            <div>
+              <h3 class="upload__card-title">Sheet Set 1</h3>
+            </div>
+          </div>
+
+          <div class="upload__dropzone" id="dropzone-candidates" tabindex="0">
+            <div class="upload__dropzone-content">
+              <div class="upload__dropzone-icon">
+                <i data-lucide="cloud-upload"></i>
+              </div>
+              <p class="upload__dropzone-text">
+                <span class="upload__dropzone-bold">Click to browse</span> or drag files here
+              </p>
+              <p class="upload__dropzone-hint">PDF, PNG, JPG, TIFF, BMP — Multi-select supported</p>
+            </div>
+            <input type="file" id="input-candidates" multiple
+              accept=".pdf,.png,.jpg,.jpeg,.tiff,.bmp" class="upload__file-input" />
+          </div>
+
+          <div class="upload__filelist" id="filelist-candidates"></div>
+
+          <div class="upload__card-footer">
+            <span class="upload__count" id="count-candidates">0 files selected</span>
+            <button class="btn btn--sm btn--ghost" id="clear-candidates" disabled>Clear All</button>
+          </div>
+
+          <!-- Generate + mini-status + download -->
+          <div class="upload__card-actions">
+            <button class="btn btn--accent btn--sm btn--full" id="btn-gen-candidates" disabled>
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Generate CSV (Set 1)</span>
+            </button>
+          </div>
+          <div class="upload__mini-status" id="mini-status-candidates" style="display:none">
+            <div class="upload__mini-status-inner">
+              <div class="upload__mini-spinner" id="mini-spinner-candidates"></div>
+              <span class="upload__mini-msg" id="mini-msg-candidates">Processing…</span>
+            </div>
+            <div class="upload__mini-track">
+              <div class="upload__mini-bar" id="mini-bar-candidates" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="upload__mini-result" id="mini-result-candidates" style="display:none">
+            <div class="upload__mini-success">
+              <i data-lucide="check-circle-2"></i>
+              <span>Sheet Set 1 CSV ready</span>
+            </div>
+            <button class="btn btn--sm btn--outline" id="btn-dl-candidates">
+              <i data-lucide="download"></i>
+              Download
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Sheet Set 2 Upload Card ── -->
+        <div class="upload__card" id="upload-card-evaluators">
+          <div class="upload__card-header">
+            <div class="upload__card-icon upload__card-icon--evaluator">
+              <i data-lucide="clipboard-check"></i>
+            </div>
+            <div>
+              <h3 class="upload__card-title">Sheet Set 2</h3>
+            </div>
+          </div>
+
+          <div class="upload__dropzone" id="dropzone-evaluators" tabindex="0">
+            <div class="upload__dropzone-content">
+              <div class="upload__dropzone-icon">
+                <i data-lucide="cloud-upload"></i>
+              </div>
+              <p class="upload__dropzone-text">
+                <span class="upload__dropzone-bold">Click to browse</span> or drag files here
+              </p>
+              <p class="upload__dropzone-hint">PDF, PNG, JPG, TIFF, BMP — Multi-select supported</p>
+            </div>
+            <input type="file" id="input-evaluators" multiple
+              accept=".pdf,.png,.jpg,.jpeg,.tiff,.bmp" class="upload__file-input" />
+          </div>
+
+          <div class="upload__filelist" id="filelist-evaluators"></div>
+
+          <div class="upload__card-footer">
+            <span class="upload__count" id="count-evaluators">0 files selected</span>
+            <button class="btn btn--sm btn--ghost" id="clear-evaluators" disabled>Clear All</button>
+          </div>
+
+          <!-- Generate + mini-status + download -->
+          <div class="upload__card-actions">
+            <button class="btn btn--accent btn--sm btn--full" id="btn-gen-evaluators" disabled>
+              <i data-lucide="file-spreadsheet"></i>
+              <span>Generate CSV (Set 2)</span>
+            </button>
+          </div>
+          <div class="upload__mini-status" id="mini-status-evaluators" style="display:none">
+            <div class="upload__mini-status-inner">
+              <div class="upload__mini-spinner" id="mini-spinner-evaluators"></div>
+              <span class="upload__mini-msg" id="mini-msg-evaluators">Processing…</span>
+            </div>
+            <div class="upload__mini-track">
+              <div class="upload__mini-bar" id="mini-bar-evaluators" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="upload__mini-result" id="mini-result-evaluators" style="display:none">
+            <div class="upload__mini-success">
+              <i data-lucide="check-circle-2"></i>
+              <span>Sheet Set 2 CSV ready</span>
+            </div>
+            <button class="btn btn--sm btn--outline" id="btn-dl-evaluators">
+              <i data-lucide="download"></i>
+              Download
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merge Button -->
+      <div class="upload__submit-row">
+        <p class="upload__merge-hint" id="merge-hint">Generate both CSVs above first — then merge them into one consolidated report</p>
+        <button class="btn btn--accent btn--lg btn--wide" id="btn-process" disabled>
+          <i data-lucide="git-merge"></i>
+          <span>Merge &amp; Generate Final Report</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       PROCESSING STATUS
+       ════════════════════════════════════════════════════════════════════ -->
+  <section class="status" id="status" style="display:none;">
+    <div class="container">
+      <div class="status__card">
+        <div class="status__header">
+          <div class="status__spinner" id="status-spinner"></div>
+          <h3 class="status__title" id="status-title">Processing…</h3>
+        </div>
+        <p class="status__message" id="status-message">Initialising OCR engine…</p>
+        <div class="status__progress-track">
+          <div class="status__progress-bar" id="status-bar" style="width:0%"></div>
+        </div>
+        <div class="status__meta">
+          <span id="status-percent">0%</span>
+          <span id="status-elapsed"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       RESULTS SECTION
+       ════════════════════════════════════════════════════════════════════ -->
+  <section class="results" id="results" style="display:none;">
+    <div class="container">
+      <div class="results__card">
+        <div class="results__header">
+          <div class="results__icon-wrap">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <div>
+            <h3 class="results__title">Extraction Complete</h3>
+            <p class="results__subtitle" id="results-subtitle">Your consolidated CSV is ready</p>
+          </div>
+        </div>
+
+        <div class="results__summary" id="results-summary">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="results__actions">
+          <button class="btn btn--accent btn--lg" id="btn-download">
+            <i data-lucide="download"></i>
+            <span>Download CSV</span>
+          </button>
+          <button class="btn btn--outline btn--lg" id="btn-new-job">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Process New Batch</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <h4 class="footer__heading">About the Project</h4>
+        <p class="footer__text">
+          OMR-CNN Reader is an automated OMR and handwriting extraction pipeline
+          developed for the Centre for Research in Schemes and Policies (CRISP).
+          Combines computer vision, deep learning, and cross-validation for
+          high-accuracy educational sheet digitisation.
+        </p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="Code"><i data-lucide="code-2"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Mail"><i data-lucide="mail"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Globe"><i data-lucide="globe"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Technology Stack</h4>
+        <ul class="footer__list">
+          <li>OpenCV — Image Processing &amp; Alignment</li>
+          <li>Keras CNN — Character Classification</li>
+          <li>Tesseract OCR — Fallback HTR Engine</li>
+          <li>PyMuPDF — PDF Rendering</li>
+          <li>pyzbar — Barcode Decoding</li>
+          <li>Flask — Web Interface</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Quick Links</h4>
+        <ul class="footer__list footer__list--links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#pipeline">Pipeline Architecture</a></li>
+          <li><a href="#upload">Upload Sheets</a></li>
+          <li><a href="https://www.crispindia.net" target="_blank" rel="noopener">CRISP India ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; 2026 OMR-CNN Reader — OMR &amp; HTR Extraction System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
